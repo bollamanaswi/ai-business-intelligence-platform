@@ -73,7 +73,6 @@ if "username" not in st.session_state:
 if "data" not in st.session_state:
     st.session_state.data = None
 
-
 # -------------------------
 # LOGOUT FUNCTION
 # -------------------------
@@ -82,7 +81,6 @@ def logout():
     st.session_state.logged_in = False
     st.session_state.username = ""
     st.session_state.data = None
-
 
 # -------------------------
 # LOGIN / REGISTER
@@ -174,18 +172,73 @@ else:
         f"Welcome, {st.session_state.username}"
     )
 
-    # Upload Dataset Once
+    # -------------------------
+    # DATASET UPLOAD
+    # -------------------------
 
     uploaded_file = st.sidebar.file_uploader(
         "📂 Upload Sales Dataset",
         type=["csv"]
     )
 
+    # -------------------------
+    # DATA PREPROCESSING
+    # -------------------------
+
     if uploaded_file is not None:
 
-        st.session_state.data = pd.read_csv(
-            uploaded_file
-        )
+        try:
+
+            df = pd.read_csv(uploaded_file)
+
+            # Remove extra spaces from column names
+            df.columns = df.columns.str.strip()
+
+            # Create Sales column if it is missing
+            if "Sales" not in df.columns:
+
+                if "Quantity" in df.columns and "UnitPrice" in df.columns:
+
+                    df["Quantity"] = pd.to_numeric(
+                        df["Quantity"],
+                        errors="raise"
+                    )
+
+                    df["UnitPrice"] = pd.to_numeric(
+                        df["UnitPrice"],
+                        errors="raise"
+                    )
+
+                    df["Sales"] = (
+                        df["Quantity"] * df["UnitPrice"]
+                    )
+
+                else:
+
+                    raise ValueError(
+                        "Dataset must contain Sales or both Quantity and UnitPrice columns."
+                    )
+
+            # Ensure Sales contains numeric values
+            df["Sales"] = pd.to_numeric(
+                df["Sales"],
+                errors="raise"
+            )
+
+            # Store processed dataset
+            st.session_state.data = df
+
+        except Exception as e:
+
+            st.session_state.data = None
+
+            st.error(
+                f"Error processing dataset: {e}"
+            )
+
+    # -------------------------
+    # LOGOUT BUTTON
+    # -------------------------
 
     if st.sidebar.button("🚪 Logout"):
 
@@ -193,7 +246,9 @@ else:
 
         st.rerun()
 
-    # Main Page
+    # -------------------------
+    # MAIN PAGE
+    # -------------------------
 
     st.markdown(
         '<p class="main-title">🚀 AI-Powered Business Intelligence Platform</p>',
