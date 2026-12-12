@@ -1,11 +1,11 @@
-InvoiceNo,Description,Quantity,UnitPrice,CustomerID,Country,InvoiceDate
-10001,Laptop,2,50000,101,India,2025-01-05
-10002,Mouse,5,700,102,India,2025-01-10
-10003,Keyboard,3,1200,103,USA,2025-02-12
-10004,Monitor,1,15000,104,UK,2025-03-01
-10005,Laptop,1,50000,101,India,2025-04-05
-10006,Mouse,4,700,105,Canada,2025-05-15
-10007,Keyboard,2,1200,106,USA,2025-06-10
-10008,Monitor,3,15000,107,India,2025-07-01
-10009,Laptop,2,50000,108,UK,2025-08-05
-10010,Mouse,8,700,109,India,2025-09-10
+Order.ID,Order.Date,Customer.ID,Product.Name,Category,Segment,Country,Region,Sales,Profit
+10001,2025-01-05,101,Laptop,Technology,Consumer,India,Asia,50000,9000
+10002,2025-01-10,102,Mouse,Accessories,Corporate,India,Asia,3500,700
+10003,2025-02-12,103,Keyboard,Accessories,Home Office,USA,North America,3600,650
+10004,2025-03-01,104,Monitor,Technology,Consumer,UK,Europe,15000,2800
+10005,2025-04-05,101,Laptop,Technology,Consumer,India,Asia,50000,8500
+10006,2025-05-15,105,Mouse,Accessories,Corporate,Canada,North America,2800,500
+10007,2025-06-10,106,Keyboard,Accessories,Home Office,USA,North America,2400,400
+10008,2025-07-01,107,Monitor,Technology,Consumer,India,Asia,45000,8000
+10009,2025-08-05,108,Laptop,Technology,Corporate,UK,Europe,50000,9200
+10010,2025-09-10,109,Mouse,Accessories,Consumer,India,Asia,5600,1100
