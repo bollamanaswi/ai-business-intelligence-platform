@@ -48,6 +48,3 @@ Use numeric values for **Sales** and **Profit**, and dates such as `2025-01-05` 
 
 The app creates `users.db` automatically when it starts. Local SQLite storage may not persist when a hosted app restarts or rebuilds, so use a managed database for durable production accounts.
 
-## Source acknowledgement
-
-This repository is adapted from [YASWANTHI-DEV/ai-business-intelligence-platform](https://github.com/YASWANTHI-DEV/ai-business-intelligence-platform). The sample dataset here uses the column schema required by the analytics pages.
